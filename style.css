@@ -1,0 +1,103 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: #242424;
+}
+
+.calculator {
+  width: min(100vw, 410px);
+  min-height: min(100svh, 850px);
+  padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+  background: #000;
+}
+
+.display {
+  min-height: 150px;
+  padding: 12px 4px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: hidden;
+  color: #fff;
+  font-size: clamp(52px, 17vw, 82px);
+  font-weight: 300;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+button {
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #333;
+  color: #fff;
+  font: inherit;
+  font-size: clamp(24px, 7vw, 34px);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 100ms ease, transform 100ms ease;
+}
+
+button:active {
+  filter: brightness(1.45);
+  transform: scale(.96);
+}
+
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.function {
+  background: #a5a5a5;
+  color: #000;
+  font-size: clamp(20px, 6vw, 27px);
+}
+
+.operator {
+  background: #ff9f0a;
+  color: #fff;
+}
+
+.operator.selected {
+  background: #fff;
+  color: #ff9f0a;
+}
+
+.zero {
+  grid-column: span 2;
+  aspect-ratio: auto;
+  border-radius: 999px;
+  text-align: left;
+  padding-left: 12%;
+}
+
+@media (min-width: 600px) {
+  .calculator {
+    min-height: 760px;
+    border: 1px solid #333;
+    border-radius: 42px;
+    overflow: hidden;
+  }
+}
