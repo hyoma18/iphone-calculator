@@ -5,198 +5,294 @@ const calculator = document.querySelector(".calculator");
 const scienceToggle = document.querySelector("#science-toggle");
 const angleToggle = document.querySelector("#angle-toggle");
 
-let current = "0";
-let storedValue = null;
-let pendingOperator = null;
-let waitingForOperand = false;
+let expression = "0";
 let justCalculated = false;
 let angleMode = "DEG";
 
 const format = (value) => {
-  if (!Number.isFinite(value)) return "Error";
+  if (!Number.isFinite(value)) throw new Error("計算できません");
   return String(Number(value.toPrecision(11)));
 };
 
 function render() {
-  display.textContent = current;
-  display.style.fontSize = current.length > 9
-    ? `clamp(34px, ${Math.max(8, 17 - current.length * 0.45)}vw, 62px)`
+  display.textContent = expression;
+  const length = expression.length;
+  display.style.fontSize = length > 12
+    ? `clamp(20px, ${Math.max(5, 15 - length * 0.35)}vw, 48px)`
     : "";
-  buttons.querySelectorAll('[data-action="operator"]').forEach((button) => {
-    button.classList.toggle(
-      "selected",
-      button.dataset.value === pendingOperator && waitingForOperand
-    );
-  });
 }
 
 function reset() {
-  current = "0";
-  storedValue = null;
-  pendingOperator = null;
-  waitingForOperand = false;
+  expression = "0";
   justCalculated = false;
   render();
 }
 
-function inputDigit(digit) {
-  if (current === "Error") reset();
-  if (waitingForOperand || justCalculated) {
-    current = digit;
-    waitingForOperand = false;
+function endsWithValue() {
+  return /[0-9)eπ%]$/.test(expression);
+}
+
+function appendDigit(digit) {
+  if (justCalculated) {
+    expression = digit;
     justCalculated = false;
-  } else if (current === "0") {
-    current = digit;
-  } else if (current.replace("-", "").replace(".", "").length < 12) {
-    current += digit;
+  } else if (expression === "0") {
+    expression = digit;
+  } else if (expression.length < 48) {
+    expression += digit;
   }
   render();
 }
 
-function inputDecimal() {
-  if (current === "Error") reset();
-  if (waitingForOperand || justCalculated) {
-    current = "0.";
-    waitingForOperand = false;
+function appendDecimal() {
+  if (justCalculated) {
+    expression = "0.";
     justCalculated = false;
-  } else if (!current.includes(".")) {
-    current += ".";
-  }
-  render();
-}
-
-function calculate(a, b, operator) {
-  switch (operator) {
-    case "+": return a + b;
-    case "-": return a - b;
-    case "*": return a * b;
-    case "/": return b === 0 ? null : a / b;
-    case "^": return a ** b;
-    default: return b;
-  }
-}
-
-function chooseOperator(nextOperator) {
-  if (current === "Error") return;
-  const input = Number(current);
-
-  if (pendingOperator && !waitingForOperand) {
-    const result = calculate(storedValue, input, pendingOperator);
-    if (result === null || !Number.isFinite(result)) {
-      current = "Error";
-      storedValue = null;
-      pendingOperator = null;
-      waitingForOperand = true;
-      render();
-      return;
-    }
-    current = format(result);
-    storedValue = result;
   } else {
-    storedValue = input;
+    const lastNumber = expression.match(/[0-9.]+$/)?.[0] ?? "";
+    if (!lastNumber.includes(".")) expression += lastNumber ? "." : "0.";
   }
-
-  pendingOperator = nextOperator;
-  waitingForOperand = true;
-  justCalculated = false;
   render();
 }
 
-function equals() {
-  if (!pendingOperator || waitingForOperand || current === "Error") return;
-  const result = calculate(storedValue, Number(current), pendingOperator);
-  current = result === null || !Number.isFinite(result) ? "Error" : format(result);
-  storedValue = null;
-  pendingOperator = null;
-  waitingForOperand = true;
-  justCalculated = true;
+function appendOperator(operator) {
+  if (justCalculated) justCalculated = false;
+  if (/[+*/^\-]$/.test(expression)) {
+    expression = expression.slice(0, -1) + operator;
+  } else if (expression === "0" && operator === "-") {
+    expression = "-";
+  } else {
+    expression += operator;
+  }
+  render();
+}
+
+function appendFunction(name) {
+  if (justCalculated) justCalculated = false;
+  if (endsWithValue()) expression += "*";
+  expression += name + "(";
+  render();
+}
+
+function appendConstant(name) {
+  if (justCalculated) {
+    expression = name;
+    justCalculated = false;
+  } else {
+    if (endsWithValue()) expression += "*";
+    expression += name;
+  }
+  render();
+}
+
+function appendParenthesis(paren) {
+  if (paren === "(") {
+    if (justCalculated) {
+      expression = "(";
+      justCalculated = false;
+    } else {
+      if (endsWithValue()) expression += "*";
+      expression += "(";
+    }
+  } else {
+    const opens = (expression.match(/\(/g) || []).length;
+    const closes = (expression.match(/\)/g) || []).length;
+    if (opens > closes && endsWithValue()) expression += ")";
+  }
+  render();
+}
+
+function appendPostfix(value) {
+  if (endsWithValue()) {
+    expression += value;
+    justCalculated = false;
+  }
   render();
 }
 
 function toggleSign() {
-  if (current === "Error" || Number(current) === 0) return;
-  current = current.startsWith("-") ? current.slice(1) : `-${current}`;
+  if (justCalculated) {
+    expression = expression.startsWith("-") ? expression.slice(1) : "-(" + expression + ")";
+    justCalculated = false;
+  } else if (expression === "0") {
+    expression = "-";
+  } else if (/^-?\d*\.?\d+$/.test(expression)) {
+    expression = expression.startsWith("-") ? expression.slice(1) : "-" + expression;
+  } else {
+    expression = "-(" + expression + ")";
+  }
   render();
 }
 
 function percent() {
-  if (current === "Error") return;
-  current = format(Number(current) / 100);
-  waitingForOperand = false;
-  justCalculated = false;
+  if (endsWithValue()) {
+    expression += "%";
+    justCalculated = false;
+  }
   render();
 }
 
 function backspace() {
-  if (current === "Error" || waitingForOperand || justCalculated) {
-    current = "0";
-    waitingForOperand = false;
-    justCalculated = false;
-  } else {
-    current = current.length <= 1 || (current.length === 2 && current.startsWith("-"))
-      ? "0"
-      : current.slice(0, -1);
+  if (justCalculated || expression === "Error") {
+    reset();
+    return;
   }
+  expression = expression.length <= 1 ? "0" : expression.slice(0, -1);
   render();
 }
 
-function applyUnary(name) {
-  if (current === "Error") return;
-  const value = Number(current);
-  const radians = angleMode === "DEG" ? value * Math.PI / 180 : value;
-  let result;
-
-  switch (name) {
-    case "sin": result = Math.sin(radians); break;
-    case "cos": result = Math.cos(radians); break;
-    case "tan": result = Math.abs(Math.cos(radians)) < 1e-12 ? NaN : Math.tan(radians); break;
-    case "asin":
-      result = Math.asin(value);
-      if (angleMode === "DEG") result *= 180 / Math.PI;
-      break;
-    case "acos":
-      result = Math.acos(value);
-      if (angleMode === "DEG") result *= 180 / Math.PI;
-      break;
-    case "atan":
-      result = Math.atan(value);
-      if (angleMode === "DEG") result *= 180 / Math.PI;
-      break;
-    case "sqrt": result = Math.sqrt(value); break;
-    case "square": result = value ** 2; break;
-    case "ln": result = Math.log(value); break;
-    case "log": result = Math.log10(value); break;
-    case "exp": result = Math.exp(value); break;
-    case "tenpow": result = 10 ** value; break;
-    case "reciprocal": result = value === 0 ? NaN : 1 / value; break;
-    default: return;
+function tokenize(source) {
+  const tokens = [];
+  const pattern = /\s*([0-9]+(?:\.[0-9]*)?|\.[0-9]+|asin|acos|atan|sin|cos|tan|sqrt|tenpow|log|ln|exp|inv|pi|e|[()+\-*/^%])\s*/gy;
+  let position = 0;
+  while (position < source.length) {
+    pattern.lastIndex = position;
+    const match = pattern.exec(source);
+    if (!match) throw new Error("式を確認してください");
+    tokens.push(match[1]);
+    position = pattern.lastIndex;
   }
-
-  current = Number.isFinite(result) ? format(result) : "Error";
-  waitingForOperand = true;
-  justCalculated = true;
-  render();
+  return tokens;
 }
 
-function insertConstant(name) {
-  const value = name === "pi" ? Math.PI : Math.E;
-  current = format(value);
-  waitingForOperand = false;
+function evaluate(source) {
+  const tokens = tokenize(source);
+  let index = 0;
+  const peek = () => tokens[index];
+  const take = () => tokens[index++];
+
+  function parseExpression() {
+    let value = parseTerm();
+    while (peek() === "+" || peek() === "-") {
+      const op = take();
+      const right = parseTerm();
+      value = op === "+" ? value + right : value - right;
+    }
+    return value;
+  }
+
+  function startsPrimary(token) {
+    return token !== undefined &&
+      (token === "(" || token === "pi" || token === "e" ||
+       /^[0-9.]/.test(token) ||
+       ["sin","cos","tan","asin","acos","atan","sqrt","ln","log","exp","tenpow","inv"].includes(token));
+  }
+
+  function parseTerm() {
+    let value = parseUnary();
+    while (true) {
+      const token = peek();
+      if (token === "*" || token === "/") {
+        const op = take();
+        const right = parseUnary();
+        if (op === "/" && right === 0) throw new Error("0では割れません");
+        value = op === "*" ? value * right : value / right;
+      } else if (startsPrimary(token)) {
+        value *= parseUnary();
+      } else {
+        break;
+      }
+    }
+    return value;
+  }
+
+  function parseUnary() {
+    if (peek() === "+") { take(); return parseUnary(); }
+    if (peek() === "-") { take(); return -parseUnary(); }
+    return parsePower();
+  }
+
+  function parsePower() {
+    let value = parsePrimary();
+    if (peek() === "^") {
+      take();
+      value = value ** parseUnary();
+    }
+    while (peek() === "%") {
+      take();
+      value /= 100;
+    }
+    return value;
+  }
+
+  function parsePrimary() {
+    const token = take();
+    if (token === undefined) throw new Error("式が途中で終わっています");
+
+    if (token === "(") {
+      const value = parseExpression();
+      if (take() !== ")") throw new Error("カッコが閉じていません");
+      return value;
+    }
+
+    if (/^(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/.test(token)) return Number(token);
+    if (token === "pi") return Math.PI;
+    if (token === "e") return Math.E;
+
+    const functions = ["sin","cos","tan","asin","acos","atan","sqrt","ln","log","exp","tenpow","inv"];
+    if (functions.includes(token)) {
+      if (take() !== "(") throw new Error(token + " の後に ( が必要です");
+      const input = parseExpression();
+      if (take() !== ")") throw new Error("関数のカッコが閉じていません");
+      const angle = angleMode === "DEG" ? input * Math.PI / 180 : input;
+      switch (token) {
+        case "sin": return Math.sin(angle);
+        case "cos": return Math.cos(angle);
+        case "tan":
+          if (Math.abs(Math.cos(angle)) < 1e-12) throw new Error("この角度の tan は定義されません");
+          return Math.tan(angle);
+        case "asin": {
+          const result = Math.asin(input);
+          return angleMode === "DEG" ? result * 180 / Math.PI : result;
+        }
+        case "acos": {
+          const result = Math.acos(input);
+          return angleMode === "DEG" ? result * 180 / Math.PI : result;
+        }
+        case "atan": {
+          const result = Math.atan(input);
+          return angleMode === "DEG" ? result * 180 / Math.PI : result;
+        }
+        case "sqrt": return Math.sqrt(input);
+        case "ln": return Math.log(input);
+        case "log": return Math.log10(input);
+        case "exp": return Math.exp(input);
+        case "tenpow": return 10 ** input;
+        case "inv": return 1 / input;
+      }
+    }
+    throw new Error("式を確認してください");
+  }
+
+  const result = parseExpression();
+  if (index !== tokens.length) throw new Error("式を確認してください");
+  if (!Number.isFinite(result)) throw new Error("計算できません");
+  return result;
+}
+
+function equals() {
+  try {
+    expression = format(evaluate(expression));
+  } catch (error) {
+    expression = error.message || "計算できません";
+  }
   justCalculated = true;
   render();
 }
 
 function handleAction(action, value) {
   switch (action) {
-    case "digit": inputDigit(value); break;
-    case "decimal": inputDecimal(); break;
-    case "operator": chooseOperator(value); break;
+    case "digit": appendDigit(value); break;
+    case "decimal": appendDecimal(); break;
+    case "operator": appendOperator(value); break;
     case "equals": equals(); break;
     case "clear": reset(); break;
     case "sign": toggleSign(); break;
     case "percent": percent(); break;
-    case "unary": applyUnary(value); break;
-    case "constant": insertConstant(value); break;
+    case "function": appendFunction(value); break;
+    case "constant": appendConstant(value); break;
+    case "paren": appendParenthesis(value); break;
+    case "postfix": appendPostfix(value); break;
   }
 }
 
@@ -223,9 +319,10 @@ angleToggle.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (/^[0-9]$/.test(event.key)) return inputDigit(event.key);
-  if (event.key === ".") return inputDecimal();
-  if (["+", "-", "*", "/", "^"].includes(event.key)) return chooseOperator(event.key);
+  if (/^[0-9]$/.test(event.key)) return appendDigit(event.key);
+  if (event.key === ".") return appendDecimal();
+  if (["+", "-", "*", "/", "^"].includes(event.key)) return appendOperator(event.key);
+  if (event.key === "(" || event.key === ")") return appendParenthesis(event.key);
   if (event.key === "Enter" || event.key === "=") {
     event.preventDefault();
     return equals();
