@@ -83,8 +83,8 @@ body {
 }
 
 .scientific-buttons {
-  flex: 0 1 30%;
-  grid-template-rows: repeat(4, minmax(0, 1fr));
+  flex: 0 1 38%;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
 }
 
 .scientific-buttons[hidden] { display: none; }
