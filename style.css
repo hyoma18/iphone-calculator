@@ -5,9 +5,15 @@
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 }
 
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
 body {
   min-height: 100svh;
-  margin: 0;
   display: grid;
   place-items: center;
   background: #242424;
@@ -15,16 +21,19 @@ body {
 
 .calculator {
   width: min(100vw, 440px);
-  min-height: min(100svh, 900px);
-  padding: max(16px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
+  height: 100svh;
+  min-height: 0;
+  padding: max(8px, env(safe-area-inset-top)) 18px max(8px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 14px;
+  gap: clamp(5px, 1.1svh, 12px);
   background: #000;
+  overflow: hidden;
 }
 
 .topbar {
+  flex: 0 0 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -33,7 +42,7 @@ body {
 .mode-button {
   width: auto;
   min-width: 72px;
-  height: 36px;
+  height: 34px;
   padding: 0 14px;
   border: 1px solid #555;
   border-radius: 18px;
@@ -46,14 +55,15 @@ body {
 .angle-button { color: #ffb84d; }
 
 .display {
-  min-height: 125px;
-  padding: 12px 4px;
+  flex: 0 1 16%;
+  min-height: 56px;
+  padding: 6px 4px;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
   overflow: hidden;
   color: #fff;
-  font-size: clamp(52px, 17vw, 82px);
+  font-size: clamp(42px, 15vw, 76px);
   font-weight: 300;
   line-height: 1;
   white-space: nowrap;
@@ -63,20 +73,36 @@ body {
 .buttons, .scientific-buttons {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: clamp(4px, 1.1svh, 10px);
+  min-height: 0;
+}
+
+.buttons {
+  flex: 1 1 0;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+
+.scientific-buttons {
+  flex: 0 1 30%;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
 }
 
 .scientific-buttons[hidden] { display: none; }
 
 button {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
   aspect-ratio: 1;
+  align-self: center;
+  justify-self: center;
   min-width: 0;
   border: 0;
   border-radius: 50%;
   background: #333;
   color: #fff;
   font: inherit;
-  font-size: clamp(23px, 6.5vw, 32px);
+  font-size: clamp(21px, 6vw, 32px);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: filter 100ms ease, transform 100ms ease;
@@ -95,7 +121,7 @@ button:focus-visible {
 .function {
   background: #a5a5a5;
   color: #000;
-  font-size: clamp(19px, 5.5vw, 25px);
+  font-size: clamp(18px, 5vw, 25px);
 }
 
 .operator {
@@ -109,15 +135,21 @@ button:focus-visible {
 }
 
 .scientific-buttons button {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: 1.5;
+  border-radius: 12px;
   background: #292936;
   color: #e4dfff;
-  font-size: clamp(15px, 4.2vw, 19px);
-  aspect-ratio: 1.35;
-  border-radius: 14px;
+  font-size: clamp(13px, 3.8vw, 19px);
 }
 
 .zero {
   grid-column: span 2;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
   aspect-ratio: auto;
   border-radius: 999px;
   text-align: left;
@@ -126,18 +158,29 @@ button:focus-visible {
 
 @media (min-width: 600px) {
   .calculator {
-    min-height: 760px;
+    width: min(100vw, 440px);
     border: 1px solid #333;
-    border-radius: 42px;
-    overflow: hidden;
+    border-radius: 36px;
   }
-
-  .calculator.science-mode { min-height: 850px; }
 }
 
-@media (max-height: 720px) {
-  .calculator { gap: 8px; padding-top: 8px; padding-bottom: 8px; }
-  .display { min-height: 80px; }
-  .buttons, .scientific-buttons { gap: 7px; }
-  .scientific-buttons button { aspect-ratio: 1.8; }
+@media (max-height: 650px) {
+  .calculator {
+    padding-top: max(4px, env(safe-area-inset-top));
+    padding-bottom: max(4px, env(safe-area-inset-bottom));
+    gap: 4px;
+  }
+
+  .topbar { flex-basis: 30px; }
+  .display { min-height: 42px; }
+  .buttons, .scientific-buttons { gap: 3px; }
+  .scientific-buttons { flex-basis: 28%; }
+  .scientific-buttons button { border-radius: 8px; }
+  button { font-size: clamp(18px, 5vw, 26px); }
+  .scientific-buttons button { font-size: clamp(11px, 3.2vw, 16px); }
+}
+
+@media (max-width: 350px) {
+  .calculator { padding-left: 10px; padding-right: 10px; }
+  .buttons, .scientific-buttons { gap: 4px; }
 }
