@@ -10,6 +10,7 @@ Open `index.html` in a modern browser. No build step or dependencies are require
 
 - Basic arithmetic, percent, sign toggle, and decimal input
 - Scientific mode with trigonometric and inverse trigonometric functions
+- Full expression input with parentheses and operator precedence, including mixed functions and arithmetic
 - Square, square root, reciprocal, powers, logarithms, and exponential functions
 - Pi and Euler's number constants
 - Degree (DEG) / radian (RAD) angle mode
