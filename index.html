@@ -9,7 +9,31 @@
 </head>
 <body>
   <main class="calculator" aria-label="電卓">
+    <div class="topbar">
+      <button class="mode-button" id="science-toggle" aria-expanded="false">関数電卓</button>
+      <button class="mode-button angle-button" id="angle-toggle" aria-label="角度単位を切り替え">DEG</button>
+    </div>
     <output class="display" id="display" aria-live="polite">0</output>
+
+    <div class="scientific-buttons" id="scientific-buttons" hidden>
+      <button data-action="unary" data-value="sin">sin</button>
+      <button data-action="unary" data-value="cos">cos</button>
+      <button data-action="unary" data-value="tan">tan</button>
+      <button data-action="unary" data-value="asin">sin⁻¹</button>
+      <button data-action="unary" data-value="acos">cos⁻¹</button>
+      <button data-action="unary" data-value="atan">tan⁻¹</button>
+      <button data-action="unary" data-value="sqrt">√x</button>
+      <button data-action="operator" data-value="^">xʸ</button>
+      <button data-action="unary" data-value="square">x²</button>
+      <button data-action="unary" data-value="ln">ln</button>
+      <button data-action="unary" data-value="log">log</button>
+      <button data-action="unary" data-value="exp">eˣ</button>
+      <button data-action="unary" data-value="tenpow">10ˣ</button>
+      <button data-action="constant" data-value="pi">π</button>
+      <button data-action="constant" data-value="e">e</button>
+      <button data-action="unary" data-value="reciprocal">1/x</button>
+    </div>
+
     <div class="buttons" id="buttons">
       <button class="function" data-action="clear">AC</button>
       <button class="function" data-action="sign">+/−</button>
