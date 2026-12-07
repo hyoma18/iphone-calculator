@@ -14,18 +14,39 @@ body {
 }
 
 .calculator {
-  width: min(100vw, 410px);
-  min-height: min(100svh, 850px);
-  padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  width: min(100vw, 440px);
+  min-height: min(100svh, 900px);
+  padding: max(16px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 18px;
+  gap: 14px;
   background: #000;
 }
 
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mode-button {
+  width: auto;
+  min-width: 72px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid #555;
+  border-radius: 18px;
+  background: #202020;
+  color: #fff;
+  font-size: 14px;
+  aspect-ratio: auto;
+}
+
+.angle-button { color: #ffb84d; }
+
 .display {
-  min-height: 150px;
+  min-height: 125px;
   padding: 12px 4px;
   display: flex;
   align-items: flex-end;
@@ -39,11 +60,13 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.buttons {
+.buttons, .scientific-buttons {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
+
+.scientific-buttons[hidden] { display: none; }
 
 button {
   aspect-ratio: 1;
@@ -53,7 +76,7 @@ button {
   background: #333;
   color: #fff;
   font: inherit;
-  font-size: clamp(24px, 7vw, 34px);
+  font-size: clamp(23px, 6.5vw, 32px);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: filter 100ms ease, transform 100ms ease;
@@ -72,7 +95,7 @@ button:focus-visible {
 .function {
   background: #a5a5a5;
   color: #000;
-  font-size: clamp(20px, 6vw, 27px);
+  font-size: clamp(19px, 5.5vw, 25px);
 }
 
 .operator {
@@ -83,6 +106,14 @@ button:focus-visible {
 .operator.selected {
   background: #fff;
   color: #ff9f0a;
+}
+
+.scientific-buttons button {
+  background: #292936;
+  color: #e4dfff;
+  font-size: clamp(15px, 4.2vw, 19px);
+  aspect-ratio: 1.35;
+  border-radius: 14px;
 }
 
 .zero {
@@ -100,4 +131,13 @@ button:focus-visible {
     border-radius: 42px;
     overflow: hidden;
   }
+
+  .calculator.science-mode { min-height: 850px; }
+}
+
+@media (max-height: 720px) {
+  .calculator { gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+  .display { min-height: 80px; }
+  .buttons, .scientific-buttons { gap: 7px; }
+  .scientific-buttons button { aspect-ratio: 1.8; }
 }
