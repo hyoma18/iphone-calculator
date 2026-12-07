@@ -174,7 +174,7 @@ button:focus-visible {
   .topbar { flex-basis: 30px; }
   .display { min-height: 42px; }
   .buttons, .scientific-buttons { gap: 3px; }
-  .scientific-buttons { flex-basis: 28%; }
+  .scientific-buttons { flex-basis: 34%; }
   .scientific-buttons button { border-radius: 8px; }
   button { font-size: clamp(18px, 5vw, 26px); }
   .scientific-buttons button { font-size: clamp(11px, 3.2vw, 16px); }
