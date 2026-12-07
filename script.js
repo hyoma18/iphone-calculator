@@ -68,14 +68,18 @@ function appendOperator(operator) {
 }
 
 function appendFunction(name) {
-  if (justCalculated) justCalculated = false;
-  if (endsWithValue()) expression += "*";
+  if (justCalculated || expression === "0") {
+    expression = "";
+    justCalculated = false;
+  } else if (endsWithValue()) {
+    expression += "*";
+  }
   expression += name + "(";
   render();
 }
 
 function appendConstant(name) {
-  if (justCalculated) {
+  if (justCalculated || expression === "0") {
     expression = name;
     justCalculated = false;
   } else {
@@ -87,7 +91,7 @@ function appendConstant(name) {
 
 function appendParenthesis(paren) {
   if (paren === "(") {
-    if (justCalculated) {
+    if (justCalculated || expression === "0") {
       expression = "(";
       justCalculated = false;
     } else {
