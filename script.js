@@ -29,7 +29,7 @@ function reset() {
 }
 
 function endsWithValue() {
-  return /[0-9)eπ%]$/.test(expression);
+  return /[0-9)e%]$/.test(expression) || expression.endsWith('pi');
 }
 
 function appendDigit(digit) {
