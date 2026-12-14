@@ -128,6 +128,20 @@ body {
 
 .scientific-buttons[hidden] { display: none; }
 
+/* 関数電卓を開いたときは、通常キーも行の高さに合わせて円形に縮小 */
+.science-mode .buttons > button:not(.zero) {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  font-size: clamp(15px, 4.5vw, 24px);
+}
+
+.science-mode .buttons > button.function {
+  font-size: clamp(13px, 3.8vw, 20px);
+}
+
 button {
   width: 100%;
   height: auto;
