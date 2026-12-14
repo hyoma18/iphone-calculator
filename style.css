@@ -55,6 +55,8 @@ body {
 .angle-button { color: #ffb84d; }
 
 .display {
+  min-width: 0;
+  width: 100%;
   flex: 0 1 16%;
   min-height: 56px;
   padding: 6px 4px;
@@ -63,7 +65,7 @@ body {
   justify-content: flex-end;
   overflow: hidden;
   color: #fff;
-  font-size: clamp(42px, 15vw, 76px);
+  font-size: clamp(30px, 9vw, 48px);
   font-weight: 300;
   line-height: 1;
   white-space: nowrap;
@@ -142,7 +144,7 @@ button:focus-visible {
   border-radius: 12px;
   background: #292936;
   color: #e4dfff;
-  font-size: clamp(13px, 3.8vw, 19px);
+  font-size: clamp(11px, 3vw, 15px);
 }
 
 .zero {
