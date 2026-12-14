@@ -14,9 +14,11 @@ const format = (value) => {
   return String(Number(value.toPrecision(11)));
 };
 
-function render() {
-  display.textContent = expression;
+function render(cursor = expression.length) {
+  display.value = expression;
   display.style.fontSize = "";
+  const position = Math.max(0, Math.min(cursor, expression.length));
+  display.setSelectionRange(position, position);
 }
 
 function reset() {
@@ -138,8 +140,17 @@ function backspace() {
     reset();
     return;
   }
-  expression = expression.length <= 1 ? "0" : expression.slice(0, -1);
-  render();
+  const start = display.selectionStart ?? expression.length;
+  const end = display.selectionEnd ?? start;
+  if (start !== end) {
+    expression = expression.slice(0, start) + expression.slice(end);
+    render(start);
+  } else if (start > 0) {
+    expression = expression.slice(0, start - 1) + expression.slice(start);
+    render(start - 1);
+  } else {
+    render(0);
+  }
 }
 
 function tokenize(source) {
@@ -288,6 +299,7 @@ function handleAction(action, value) {
     case "operator": appendOperator(value); break;
     case "equals": equals(); break;
     case "clear": reset(); break;
+    case "backspace": backspace(); break;
     case "sign": toggleSign(); break;
     case "percent": percent(); break;
     case "function": appendFunction(value); break;
