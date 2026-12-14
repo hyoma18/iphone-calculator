@@ -16,9 +16,7 @@ const format = (value) => {
 
 function render() {
   display.textContent = expression;
-  const length = expression.length;
-  const baseSize = length > 8 ? Math.max(4.5, 9 - (length - 8) * 0.28) : 9;
-  display.style.fontSize = `clamp(16px, ${baseSize}vw, 48px)`;
+  display.style.fontSize = "";
 }
 
 function reset() {
