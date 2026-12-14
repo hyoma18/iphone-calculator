@@ -1,5 +1,6 @@
 const display = document.querySelector("#display");
 const buttons = document.querySelector("#buttons");
+const taxButtons = document.querySelector(".tax-buttons");
 const scientificButtons = document.querySelector("#scientific-buttons");
 const calculator = document.querySelector(".calculator");
 const scienceToggle = document.querySelector("#science-toggle");
@@ -334,6 +335,7 @@ function handleButtonClick(event) {
 }
 
 buttons.addEventListener("click", handleButtonClick);
+taxButtons.addEventListener("click", handleButtonClick);
 scientificButtons.addEventListener("click", handleButtonClick);
 
 scienceToggle.addEventListener("click", () => {
