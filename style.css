@@ -54,6 +54,35 @@ body {
 
 .angle-button { color: #ffb84d; }
 
+.tax-rate {
+  min-width: 82px;
+  height: 34px;
+  padding: 0 7px;
+  border: 1px solid #555;
+  border-radius: 18px;
+  background: #202020;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+}
+
+.tax-buttons {
+  flex: 0 0 38px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tax-buttons button {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 10px;
+  background: #444;
+  color: #fff;
+  font-size: 14px;
+}
+
 .display {
   min-width: 0;
   width: 100%;
@@ -182,6 +211,7 @@ button:focus-visible {
   }
 
   .topbar { flex-basis: 30px; }
+  .tax-buttons { flex-basis: 32px; }
   .display { min-height: 42px; }
   .buttons, .scientific-buttons { gap: 3px; }
   .scientific-buttons { flex-basis: 34%; }
