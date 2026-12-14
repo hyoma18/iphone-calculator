@@ -13,7 +13,7 @@
       <button class="mode-button" id="science-toggle" aria-expanded="false">関数電卓</button>
       <button class="mode-button angle-button" id="angle-toggle" aria-label="角度単位を切り替え">DEG</button>
     </div>
-    <output class="display" id="display" aria-live="polite">0</output>
+    <textarea class="display" id="display" aria-label="計算式" rows="2" readonly spellcheck="false">0</textarea>
 
     <div class="scientific-buttons" id="scientific-buttons" hidden>
       <button data-action="function" data-value="sin">sin</button>
@@ -38,6 +38,7 @@
 
     <div class="buttons" id="buttons">
       <button class="function" data-action="clear">AC</button>
+      <button class="function" data-action="backspace" aria-label="カーソルの左を削除">DEL</button>
       <button class="function" data-action="sign">+/−</button>
       <button class="function" data-action="percent">%</button>
       <button class="operator" data-action="operator" data-value="/">÷</button>
