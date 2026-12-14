@@ -124,6 +124,9 @@ body {
 .scientific-buttons {
   flex: 0 1 38%;
   grid-template-rows: repeat(5, minmax(0, 1fr));
+  column-gap: clamp(6px, 1.5vw, 10px);
+  row-gap: clamp(6px, 1.2svh, 9px);
+  align-items: center;
 }
 
 .scientific-buttons[hidden] { display: none; }
@@ -135,11 +138,11 @@ body {
   max-width: 100%;
   aspect-ratio: 1;
   padding: 0;
-  font-size: clamp(15px, 4.5vw, 24px);
+  font-size: clamp(18px, 5vw, 27px);
 }
 
 .science-mode .buttons > button.function {
-  font-size: clamp(13px, 3.8vw, 20px);
+  font-size: clamp(15px, 4.3vw, 22px);
 }
 
 button {
@@ -189,22 +192,22 @@ button:focus-visible {
 
 .scientific-buttons button {
   width: 100%;
-  height: 100%;
+  height: auto;
   min-width: 0;
-  min-height: 0;
+  min-height: 30px;
   max-height: 100%;
-  padding: 2px;
+  padding: 7px 2px;
   aspect-ratio: auto;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   white-space: nowrap;
-  border-radius: 12px;
+  border-radius: 10px;
   background: #292936;
   color: #e4dfff;
-  font-size: clamp(9px, 2.6vw, 12px);
-  line-height: 1;
+  font-size: clamp(10px, 2.8vw, 13px);
+  line-height: 1.1;
 }
 
 .zero {
@@ -240,7 +243,7 @@ button:focus-visible {
   .scientific-buttons { flex-basis: 34%; }
   .scientific-buttons button { border-radius: 8px; }
   button { font-size: clamp(18px, 5vw, 26px); }
-  .scientific-buttons button { font-size: clamp(9px, 2.6vw, 12px); }
+  .scientific-buttons button { min-height: 27px; padding: 6px 1px; font-size: clamp(9px, 2.6vw, 12px); }
 }
 
 @media (max-width: 350px) {
