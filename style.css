@@ -121,6 +121,13 @@ body {
   grid-template-rows: repeat(5, minmax(0, 1fr));
 }
 
+/* 関数電卓モードでは通常キーを詰めて、関数キーのすぐ下に配置 */
+.science-mode .buttons {
+  flex: 0 0 auto;
+  grid-template-rows: repeat(5, clamp(42px, 8svh, 50px));
+  row-gap: clamp(5px, 1svh, 8px);
+}
+
 .scientific-buttons {
   flex: 0 1 38%;
   grid-template-rows: repeat(5, auto);
@@ -241,6 +248,7 @@ button:focus-visible {
   .tax-buttons { flex-basis: 32px; }
   .display { min-height: 42px; }
   .buttons, .scientific-buttons { column-gap: 3px; }
+  .science-mode .buttons { grid-template-rows: repeat(5, 40px); row-gap: 4px; }
   .scientific-buttons { flex-basis: 34%; row-gap: 2px; }
   .scientific-buttons button { border-radius: 8px; min-height: 27px; padding: 3px 1px; font-size: clamp(9px, 2.6vw, 12px); }
   button { font-size: clamp(18px, 5vw, 26px); }
@@ -249,5 +257,6 @@ button:focus-visible {
 @media (max-width: 350px) {
   .calculator { padding-left: 10px; padding-right: 10px; }
   .buttons, .scientific-buttons { column-gap: 4px; }
+  .science-mode .buttons { grid-template-rows: repeat(5, 38px); row-gap: 4px; }
   .scientific-buttons { row-gap: 2px; }
 }
