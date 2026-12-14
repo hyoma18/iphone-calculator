@@ -175,13 +175,22 @@ button:focus-visible {
 
 .scientific-buttons button {
   width: 100%;
-  height: auto;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
   max-height: 100%;
-  aspect-ratio: 1.5;
+  padding: 2px;
+  aspect-ratio: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  white-space: nowrap;
   border-radius: 12px;
   background: #292936;
   color: #e4dfff;
-  font-size: clamp(11px, 3vw, 15px);
+  font-size: clamp(9px, 2.6vw, 12px);
+  line-height: 1;
 }
 
 .zero {
@@ -217,7 +226,7 @@ button:focus-visible {
   .scientific-buttons { flex-basis: 34%; }
   .scientific-buttons button { border-radius: 8px; }
   button { font-size: clamp(18px, 5vw, 26px); }
-  .scientific-buttons button { font-size: clamp(11px, 3.2vw, 16px); }
+  .scientific-buttons button { font-size: clamp(9px, 2.6vw, 12px); }
 }
 
 @media (max-width: 350px) {
