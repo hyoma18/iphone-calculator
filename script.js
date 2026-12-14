@@ -4,6 +4,7 @@ const scientificButtons = document.querySelector("#scientific-buttons");
 const calculator = document.querySelector(".calculator");
 const scienceToggle = document.querySelector("#science-toggle");
 const angleToggle = document.querySelector("#angle-toggle");
+const taxRateSelect = document.querySelector("#tax-rate");
 
 let expression = "0";
 let justCalculated = false;
@@ -282,6 +283,21 @@ function evaluate(source) {
   return result;
 }
 
+function calculateTax(included) {
+  try {
+    const amount = evaluate(expression);
+    const rate = Number(taxRateSelect.value);
+    const result = included ? amount * (1 + rate) : amount / (1 + rate);
+    expression = format(result);
+    justCalculated = true;
+    render();
+  } catch (error) {
+    expression = error.message || "計算できません";
+    justCalculated = true;
+    render();
+  }
+}
+
 function equals() {
   try {
     expression = format(evaluate(expression));
@@ -300,6 +316,8 @@ function handleAction(action, value) {
     case "equals": equals(); break;
     case "clear": reset(); break;
     case "backspace": backspace(); break;
+    case "tax-included": calculateTax(true); break;
+    case "tax-excluded": calculateTax(false); break;
     case "sign": toggleSign(); break;
     case "percent": percent(); break;
     case "function": appendFunction(value); break;
