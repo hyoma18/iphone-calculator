@@ -12,8 +12,17 @@
     <div class="topbar">
       <button class="mode-button" id="science-toggle" aria-expanded="false">関数電卓</button>
       <button class="mode-button angle-button" id="angle-toggle" aria-label="角度単位を切り替え">DEG</button>
+      <select class="tax-rate" id="tax-rate" aria-label="消費税率">
+        <option value="0.10">税率10%</option>
+        <option value="0.08">税率8%</option>
+      </select>
     </div>
     <textarea class="display" id="display" aria-label="計算式" rows="2" readonly spellcheck="false">0</textarea>
+
+    <div class="tax-buttons">
+      <button data-action="tax-included">税込</button>
+      <button data-action="tax-excluded">税抜</button>
+    </div>
 
     <div class="scientific-buttons" id="scientific-buttons" hidden>
       <button data-action="function" data-value="sin">sin</button>
